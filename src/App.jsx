@@ -1,21 +1,18 @@
 import "./App.css";
-import {
-  SignedIn,
-  SignedOut,
-  SignInButton,
-  UserButton,
-} from "@clerk/clerk-react";
+import { SignedIn, SignedOut, SignIn, UserButton } from "@clerk/clerk-react";
 
 function App() {
   return (
-    <header>
+    <div className="h-screen flex items-center justify-center bg-black">
       <SignedOut>
-        <SignInButton />
+        <SignIn />
       </SignedOut>
+
       <SignedIn>
+        <h1 style={{ color: "white" }}>You are signed in!</h1>
         <UserButton />
       </SignedIn>
-    </header>
+    </div>
   );
 }
 
