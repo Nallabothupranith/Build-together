@@ -1,19 +1,35 @@
-import "./App.css";
-import { SignedIn, SignedOut, SignIn, UserButton } from "@clerk/clerk-react";
+import { Routes, Route } from "react-router-dom";
+import { SignedIn, SignedOut } from "@clerk/clerk-react";
 
-function App() {
+import BuildTogetherLanding from "./pages/BuildTogetherLanding";
+import SignInPage from "./pages/SignInPage";
+import Dashboard from "./pages/Dashboard";
+
+export default function App() {
   return (
-    <div className="h-screen flex items-center justify-center bg-black">
-      <SignedOut>
-        <SignIn />
-      </SignedOut>
+    <Routes>
 
-      <SignedIn>
-        <h1 style={{ color: "white" }}>You are signed in!</h1>
-        <UserButton />
-      </SignedIn>
-    </div>
+      {/* Landing Page */}
+      <Route path="/" element={<BuildTogetherLanding />} />
+
+      {/* Clerk Sign In (handles Sign Up internally) */}
+      <Route path="/sign-in" element={<SignInPage />} />
+
+      {/* Home Page (Protected) */}
+      <Route
+        path="/dashboard"
+        element={
+          <>
+            <SignedIn>
+              <Dashboard />
+            </SignedIn>
+            <SignedOut>
+              <SignInPage />
+            </SignedOut>
+          </>
+        }
+      />
+
+    </Routes>
   );
 }
-
-export default App;
