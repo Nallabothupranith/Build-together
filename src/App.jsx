@@ -1,11 +1,14 @@
-//import { useState } from 'react'
+import "@mantine/core/styles.css";
 
-function App() {
+import { AppRoutes } from "./Routes";
+import { MantineProvider } from "@mantine/core";
+import { theme } from "./theme";
+
+const App = () => {
   return (
-    <>
-      <p>pranith kumar</p>
-    </>
+    <MantineProvider theme={theme}>
+      <AppRoutes />
+    </MantineProvider>
   );
-}
-
+};
 export default App;
